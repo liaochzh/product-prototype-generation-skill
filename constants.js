@@ -687,7 +687,7 @@ export const DEVICES = {
   },
   'zflip7-inner': {
     label: 'Z Flip 7 内屏', category: 'flip-inner',
-    logicalWidth: 412, logicalHeight: 900,          //【媒体】6.9"；官方内屏 2520×1080（21:9，比例 2.333），本值比例 2.184 为已知偏差（密度官方未公布，沿用媒体估算保留；仅影响 frame 预览，不改断点）
+    logicalWidth: 360, logicalHeight: 840,          //【官方/实测】Samsung 内屏 1080×2520 px @480dpi（scale 3×；windowinsets.info 实测 Logical 360×840 dp；仅影响 frame 预览，不改断点）
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32, navBarHeight: 24,
@@ -698,14 +698,14 @@ export const DEVICES = {
   // ── 华为三折叠 Mate XT 非凡大师 ──
   'matext-1screen': {
     label: 'Mate XT 单屏态', category: 'tri-fold',
-    logicalWidth: 480, logicalHeight: 1008,         //【推导】2232×1008；官方 6.4"；逻辑比例 2.1 vs 官方 2.214 为已知偏差（保留推导值，仅影响 frame 预览，不改档位与断点）
+    logicalWidth: 350, logicalHeight: 776,          //【官方】华为《三折叠应用开发》屏幕规格 vp 表：单屏态 F 竖 350×776 vp / 1008×2232 px（Mate XT/XTs 同屏规格）
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32, crease: null,
   },
   'matext-2screen': {
     label: 'Mate XT 双屏态', category: 'tri-fold',
-    logicalWidth: 900, logicalHeight: 1008,         //【推导】2232×2048；官方 7.9"；逻辑比例 1.12 vs 官方 1.090 为已知偏差（保留推导值，仅影响 frame 预览，不改档位与断点）
+    logicalWidth: 712, logicalHeight: 776,          //【官方】双屏态 M 竖 712×776 vp / 2048×2232 px
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32,
@@ -714,7 +714,7 @@ export const DEVICES = {
   },
   'matext-3screen': {
     label: 'Mate XT 三屏态', category: 'tri-fold',
-    logicalWidth: 1008, logicalHeight: 1438,        //【推导】2232×3184；官方 10.2"
+    logicalWidth: 1107, logicalHeight: 776,         //【官方】三屏态 G 横 1107×776 vp / 3184×2232 px
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32,
