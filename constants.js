@@ -687,7 +687,7 @@ export const DEVICES = {
   },
   'zflip7-inner': {
     label: 'Z Flip 7 内屏', category: 'flip-inner',
-    logicalWidth: 412, logicalHeight: 900,          //【媒体】6.9"
+    logicalWidth: 412, logicalHeight: 900,          //【媒体】6.9"；官方内屏 2520×1080（21:9，比例 2.333），本值比例 2.184 为已知偏差（密度官方未公布，沿用媒体估算保留；仅影响 frame 预览，不改断点）
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32, navBarHeight: 24,
@@ -698,14 +698,14 @@ export const DEVICES = {
   // ── 华为三折叠 Mate XT 非凡大师 ──
   'matext-1screen': {
     label: 'Mate XT 单屏态', category: 'tri-fold',
-    logicalWidth: 480, logicalHeight: 1008,         //【推导】2232×1008；官方 6.4"；与官方 2232×1008 除数差异为推导舍入（不影响档位与断点）
+    logicalWidth: 480, logicalHeight: 1008,         //【推导】2232×1008；官方 6.4"；逻辑比例 2.1 vs 官方 2.214 为已知偏差（保留推导值，仅影响 frame 预览，不改档位与断点）
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32, crease: null,
   },
   'matext-2screen': {
     label: 'Mate XT 双屏态', category: 'tri-fold',
-    logicalWidth: 900, logicalHeight: 1008,         //【推导】2232×2048；官方 7.9"
+    logicalWidth: 900, logicalHeight: 1008,         //【推导】2232×2048；官方 7.9"；逻辑比例 1.12 vs 官方 1.090 为已知偏差（保留推导值，仅影响 frame 预览，不改档位与断点）
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32,
