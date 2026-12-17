@@ -498,6 +498,7 @@ export const DEVICES = {
     logicalWidth: 402, logicalHeight: 874,          // 【官方】6.3" 2622×1206 @3x 460ppi（support.apple.com/zh-cn/148590）
     // 以下派生量官方未公布，【估计·复用同档】照搬 iphone16 / iphone16-pro-max
     bezel: 13, cornerRadius: 58,
+    // 已知偏差：官方称 Dynamic Island 较 17 Pro 更小，此处沿用上代估计值 126×37（未获确切尺寸）
     cutout: { type: 'dynamicIsland', width: 126, height: 37, radius: 20 },
     statusBarHeight: 54, homeIndicator: { width: 134, height: 5, bottom: 10 },
     tabBarHeight: 83, crease: null,
@@ -622,19 +623,56 @@ export const DEVICES = {
   },
 
   // ── 三星折叠 ──
-  // 2026 同形态新机（Galaxy Z Fold8 / Z Flip8）未入库，沿用「不追新、折叠档随新形态补齐」政策
+  // 2026 新形态已补录：Galaxy Z Fold 8（4:3 宽折叠）/ Z Fold 8 Ultra（2026-08-07 上市，规格见下）；
+  // Galaxy Z Flip 8 等同形态迭代未入库，沿用「不追新」政策（折叠档仅随新形态补齐）。
+  // Z Fold 7 已停产（2026-07-22），下面 zfold7-* 标注为「停产代表档（保留）」，字段数值不动。
   'zfold7-cover': {
-    label: 'Z Fold 7 外屏', category: 'fold-cover',
+    label: 'Z Fold 7 外屏', category: 'fold-cover',  // 停产代表档（保留）
     logicalWidth: 360, logicalHeight: 840,          //【推导】官方 2520×1080（竖屏 6.5" 21:9），默认 scale 3 ⇒ 1080÷3=360 × 2520÷3=840
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32, navBarHeight: 24, crease: null,
   },
   'zfold7-inner': {
-    label: 'Z Fold 7 内屏', category: 'fold-inner',
+    label: 'Z Fold 7 内屏', category: 'fold-inner',  // 停产代表档（保留）
     logicalWidth: 875, logicalHeight: 971,          //【估计】8.0" 1.11:1；官方 1968×2184、≈368ppi 实测（2026-12-17 核读：Wikipedia「Samsung Galaxy Z Fold 7」引官方发布）；密度未公布，取最近标准桶 360dpi(2.25x) ⇒ 875×971（比例与 expanded 档均正确；仅影响 frame 预览，不改断点）
     bezel: 10, cornerRadius: 32,
     cutout: { type: 'underDisplay', size: 0 },      // 官方：屏下摄像头，无开孔
+    statusBarHeight: 32,
+    crease: { axis: 'v', positions: [0.5], width: 24 },   //【估计】
+    layoutHint: 'two-pane',
+  },
+  // ── 三星 Z Fold 8（2026-08-07 上市，4:3 宽折叠新形态）──
+  // 密度官方未公布：以下逻辑尺寸均【估计】按官方物理分辨率取最近常见密度桶 420dpi(2.625x) 推导
+  'zfold8-cover': {
+    label: 'Z Fold 8 外屏', category: 'fold-cover',
+    logicalWidth: 475, logicalHeight: 751,          //【估计】官方 1972×1248（竖屏 5.5"）；1248÷2.625≈475 × 1972÷2.625≈751
+    bezel: 10, cornerRadius: 40,
+    cutout: { type: 'punchHole', size: 12 },
+    statusBarHeight: 32, navBarHeight: 24, crease: null,
+  },
+  'zfold8-inner': {
+    label: 'Z Fold 8 内屏', category: 'fold-inner',
+    logicalWidth: 933, logicalHeight: 704,          //【估计】官方 2448×1848（7.6"，4:3 宽折叠，横向）；2448÷2.625≈933 × 1848÷2.625=704（宽折叠 ⇒ wide 档）
+    bezel: 10, cornerRadius: 32,
+    cutout: { type: 'underDisplay', size: 0 },      // 屏下摄像头，无开孔
+    statusBarHeight: 32,
+    crease: { axis: 'v', positions: [0.5], width: 24 },   //【估计】
+    layoutHint: 'two-pane',
+  },
+  // ── 三星 Z Fold 8 Ultra（2026-08-07 上市）──
+  'zfold8-ultra-cover': {
+    label: 'Z Fold 8 Ultra 外屏', category: 'fold-cover',
+    logicalWidth: 411, logicalHeight: 960,         //【估计】官方 2520×1080（竖屏 6.5"）；1080÷2.625≈411 × 2520÷2.625=960
+    bezel: 10, cornerRadius: 40,
+    cutout: { type: 'punchHole', size: 12 },
+    statusBarHeight: 32, navBarHeight: 24, crease: null,
+  },
+  'zfold8-ultra-inner': {
+    label: 'Z Fold 8 Ultra 内屏', category: 'fold-inner',
+    logicalWidth: 954, logicalHeight: 859,         //【估计】官方 2504×2256（8.0"）；2504÷2.625≈954 × 2256÷2.625≈859
+    bezel: 10, cornerRadius: 32,
+    cutout: { type: 'underDisplay', size: 0 },     // 屏下摄像头，无开孔
     statusBarHeight: 32,
     crease: { axis: 'v', positions: [0.5], width: 24 },   //【估计】
     layoutHint: 'two-pane',
@@ -660,7 +698,7 @@ export const DEVICES = {
   // ── 华为三折叠 Mate XT 非凡大师 ──
   'matext-1screen': {
     label: 'Mate XT 单屏态', category: 'tri-fold',
-    logicalWidth: 480, logicalHeight: 1008,         //【推导】2232×1008；官方 6.4"
+    logicalWidth: 480, logicalHeight: 1008,         //【推导】2232×1008；官方 6.4"；与官方 2232×1008 除数差异为推导舍入（不影响档位与断点）
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32, crease: null,

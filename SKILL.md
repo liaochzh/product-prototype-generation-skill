@@ -73,14 +73,14 @@ GenUI确认模板（必须原样）：
 - **两端可用页集**（自检钉死与模板目录同源，改模板必须同步本行）：移动端可用页（11）：`home/discover/list/list-detail/detail/publish/chat/orders/profile/login/register`；桌面端可用页（13）= 双端交集 10 页 + 桌面专属页（3）：`dashboard/form/settings`（`list-detail` 是 mobile-only 复合页，桌面不产）。PRD 页面清单写了桌面专属页却选移动端 ⇒ 生成器**跳过该页**并在 `report.skippedPages` 留痕（warn 同时给出 `--platform desktop` 出口与本平台可用页）；`saas`/`tool` 类型建议直接用桌面端。自由格式文档请走 `--from=`（其未登记词进假设清单，`list-detail` 亦不在文档导入白名单内）。
 
 ## 多设备适配
-设备为**单一事实来源**：`constants.js` 的 `DEVICES`（17 款机型：直板 4 / 折叠 10 / 平板 3）+ `ASPECT_CLASSES`（布局档位）+ `SIZE_CLASSES`（尺寸类，报告面 + 平板断点派生源 `TABLET_SCREENS`）。外壳 `layout-shell.eta` 只消费 `it.device.*`，新增设备只需在 `DEVICES` 填一行。
+设备为**单一事实来源**：`constants.js` 的 `DEVICES`（21 款机型：直板 4 / 折叠 14 / 平板 3）+ `ASPECT_CLASSES`（布局档位）+ `SIZE_CLASSES`（尺寸类，报告面 + 平板断点派生源 `TABLET_SCREENS`）。外壳 `layout-shell.eta` 只消费 `it.device.*`，新增设备只需在 `DEVICES` 填一行。其中 `zfold7-*` 为停产代表档（官方 2026-07-22 停产，保留）；Z Fold 8 / Z Fold 8 Ultra 为 2026-08-07 上市的 4:3 宽折叠等新形态（密度未公布，逻辑尺寸【估计】）。
 
 - 关键结论：三个覆盖参数（`--device-width/height`、`--aspect`、`--crease`）**彼此独立**，缺省 `iphone16`；档位以**逻辑宽度为主判据**（`<600px` → `phone`，`≥600px` 且宽高比 `>1.30` → `wide`，其余 `pane`）；栏数由**竖**折痕派生（横折不计）；给了自定义尺寸时外壳文案必须**诚实标注**不谎报机型。
 - **折叠姿态**：`--posture flat|half|closed`（**仅折叠设备**；与 `--crease` 互斥）。这是**外壳预览参数**——折算成折痕覆盖，不改模板；不得表述为「运行时判定姿态」，页面层也不得自绘折痕避让（系统已内建半折推离行为）。
 - **多帧预览**：`--frame-set k1,k2[,k3[,k4]]`，每帧产出根级 `device-<key>.html` + `gallery.html`（iframe 按 `frameWidth/Height + 48` 给足，少给会裁帧）；缺省**一个文件都不追加**（golden 文件集不变），且会清掉上一轮的陈旧帧。帧语法 `key[:posture]`，同设备多姿态按 key 去重（要对比请分两次生成）。
 - **平板是形态容器**：演示外壳几何与可用空间，**不代表页面已按断点重排**（页面级响应式属二期）。
 - **竖排系统栏（iPhone Duo 外屏）**：`device.systemBar` 是唯一派生点（`safeInsets` + `systemChrome`），外壳与页面共用。外壳只画栏顶系统 chrome（`#system-rail`：竖排状态簇 + 竖排灵动岛，时间为静态 9:41 且不挂时钟脚本——`aria-hidden` 装饰层，样机口径）；**TabBar 仍由页面渲染**（`data-rail-tabbar` + `aria-label="侧边导航"`，保 `TABBAR_HIDDEN` 与 `aria-current`；横排标签仍是「底部导航」，是槽位锚；外壳跨文档读不到 iframe 当前页）。页面靠 `body{padding-right:var(--rail-w)}` 右沿避让。本轮只支持 `edge='right'`（左栏降级横排 + warn，有函数级锁），主帧与帧集系统栏几何不一致直接 exit 1——**混帧必然画出假预览**。
-- 派生属性、折痕/姿态语法、尺寸类映射、数据来源等级标注、外壳几何契约（`layoutFail`/`creaseFail` 计入 `passed`）与竖排系统栏的产物契约、17 款机型清单 → **`references/devices.md`**。
+- 派生属性、折痕/姿态语法、尺寸类映射、数据来源等级标注、外壳几何契约（`layoutFail`/`creaseFail` 计入 `passed`）与竖排系统栏的产物契约、21 款机型清单 → **`references/devices.md`**。
 - 尺寸类 → 范式 → 原型呈现、多形态判据、经验档与多形态验收清单 → **`references/adaptive-layout.md`**。
 
 ## 资源与技术规范
@@ -117,6 +117,8 @@ App 记录项 5 条（**记录项**，非硬禁令，交付时自检回填）与
 - `selfcheck.js`：全链路回归（54 个场景块）+ 多 fixture golden 三维零回归。**改动生成链路、模板或词典后必须跑**。
 - 覆盖面清单（每个场景锁什么、页集↔fixture↔golden 规则、四个浏览器 harness 各自证明什么）→ **`references/selfcheck-gates.md`**。
 - 浏览器层（需本机 Chrome，`selfcheck --browser`）：交互/播报/版式/字号实测。**版式塌（横向溢出、底部导航遮内容、文本截断、侧栏压主区）用 `scripts/verify-layout.js` 的几何断言兜住**——不建像素基线（那会改 `head` 并重冻 golden）。
+- **规范反馈**：原型过程中发现 design-spec 过期 / 缺失 / 矛盾时，**不得自行修改规范文件**。
+  在交付回执中加一行 `规范反馈：<章节> <问题>`，由用户决定是否触发复核。
 
 **重冻 golden 的三档语义（判据，必须记住）**：
 - **结构差异**（内联设计系统 config/插件源码等非 class 区域）→ `--write` 需 `--allow-structural`，未授权**退出码 2**（advisory）。

@@ -1,4 +1,4 @@
-# 多设备适配（17 机型 / 档位 / 尺寸类 / 折痕 / 多帧预览）
+# 多设备适配（21 机型 / 档位 / 尺寸类 / 折痕 / 多帧预览）
 
 > 本文件由 SKILL.md 拆出（2026-10-27 F1 分层）。SKILL.md 只保留结论与触发条件；需要动手改生成链路/模板/词典时读本文件。本文件不再链向其它 references 文件（引用只一层深）。
 
@@ -19,12 +19,14 @@
 - **外壳契约（供闸门校验）**：`section[data-device][data-aspect][data-panes][data-vertical-space]` 必须与 `generation-report.json` 的 `device` 字段一致，`layoutFail`/`creaseFail` 非 0 即 `passed:false`。`report.device.sizeClass` 须属四档枚举、`report.device.posture` 须属三档枚举（或 null）。
 - **竖排系统栏的产物契约**（`device.systemBar.orientation === 'vertical'` 时，当前仅 Duo 外屏）：① 外壳 `section` 多出 `data-system-bar="right"` / `data-system-bar-size="<thickness>"`，并渲染 `#system-rail`（栏顶 chrome：`#status-bar` + `#status-time` / `#status-signal` / `#status-battery` + 竖排灵动岛，`aria-hidden` + `pointer-events-none`）；② **TabBar 仍由页面渲染**（外壳跨文档读不到 iframe 当前页，`file://` 属不透明源）——页面 `body` 带 `data-rail="right"` 与 `padding-right:var(--rail-w)`，`<nav data-rail-tabbar="1">` 竖排且保留 `aria-current`（**竖排的 `aria-label` 是「侧边导航」**，横排仍是「底部导航」——后者是 `consistency` / `verify-layout` / `snapshot-typography` 的槽位锚，两套标签各自稳定，勿互相替换）；③ `TABBAR_HIDDEN` 内的全屏页不得出竖排 TabBar；④ 帧集里任一帧的 `systemBar.orientation` 与主帧不同时**生成期 exit 1**（页面产物只有一套，混帧必然画出假预览，请拆两次生成）。校验侧见 `scripts/verify-prototype.js` 的 `verifyVerticalSystemBar()`。
 
-### 内置 17 款
+### 内置 21 款
 
 **直板（4）**：`iphone16`(默认) / `iphone16-pro-max` / `iphone18-pro` / `android-bar`
 注：iPhone 18 Pro Max（6.9″，逻辑 440×956）尺寸与 `iphone16-pro-max` 完全相同，故不单列键，选型时直接用 `iphone16-pro-max`。
 
-**折叠（10）**：`iphone-duo-cover` / `iphone-duo-inner` / `zfold7-cover` / `zfold7-inner` / `zflip7-cover` / `zflip7-inner` / `matext-1screen` / `matext-2screen` / `matext-3screen` / `purax`
+**折叠（14）**：`iphone-duo-cover` / `iphone-duo-inner` / `zfold7-cover` / `zfold7-inner` / `zfold8-cover` / `zfold8-inner` / `zfold8-ultra-cover` / `zfold8-ultra-inner` / `zflip7-cover` / `zflip7-inner` / `matext-1screen` / `matext-2screen` / `matext-3screen` / `purax`
+
+注：`zfold7-cover` / `zfold7-inner` 为停产代表档（保留，官方 2026-07-22 停产，字段数值不动）；`zfold8-*` / `zfold8-ultra-*` 为 2026-08-07 上市的 Z Fold 8 / Z Fold 8 Ultra（Z Fold 8 为 4:3 宽折叠新形态，密度未公布，逻辑尺寸【估计】按 420dpi(2.625x) 推导）；Z Flip 8 等同形态迭代未入库（沿用「不追新」政策）。
 
 **平板（3）**：
 

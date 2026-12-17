@@ -736,7 +736,7 @@ ${['home', 'discover', 'list', 'detail', 'publish', 'chat', 'orders', 'profile',
 
 // ---- 场景 21：设备表与档位判定自洽性（表驱动，防阈值回归） ----
 // WHY：档位判定若用纯比例分档，iPhone Duo 外屏(466×678, 0.687) 与内屏(669×951, 0.703)
-// 比例仅差 0.016 却应分属单栏/双栏 → 必须用「逻辑宽度主判据」。此处把 17 款设备的
+// 比例仅差 0.016 却应分属单栏/双栏 → 必须用「逻辑宽度主判据」。此处把 21 款设备的
 // 归档期望写成用例表，任何阈值改动导致误判都会在此暴露。
 // 注：ipad-pro-13 的尺寸类属 expanded、另两款平板属 medium，但三款竖屏 ASPECT_CLASSES 都判
 // pane（2 栏）—— 尺寸类与布局档位是两套口径，勿把 sizeClass 期望混进本表。
@@ -750,6 +750,10 @@ ${['home', 'discover', 'list', 'detail', 'publish', 'chat', 'orders', 'profile',
     'iphone-duo-inner': ['pane', 2, 'normal'],
     'zfold7-cover': ['phone', 1, 'normal'],
     'zfold7-inner': ['pane', 2, 'normal'],
+    'zfold8-cover': ['phone', 1, 'normal'],
+    'zfold8-inner': ['wide', 2, 'normal'],     // 4:3 宽折叠（933×704，宽高比 1.325 > 1.30）→ wide
+    'zfold8-ultra-cover': ['phone', 1, 'normal'],
+    'zfold8-ultra-inner': ['pane', 2, 'normal'],
     'zflip7-cover': ['phone', 1, 'tight'],
     'zflip7-inner': ['phone', 1, 'normal'],   // 横折不产生左右多栏
     'matext-1screen': ['phone', 1, 'normal'],
