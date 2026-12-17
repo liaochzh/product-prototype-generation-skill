@@ -3,8 +3,8 @@ name: product-prototype-generation
 description: 从产品需求到可交互原型的完整工作流。当用户表达产品想法（如'我想做一个...'、'帮我设计...'）时触发。支持：1) 零提问直出PRD 2) 平台选择确认 3) 生成Awwwards级别的高保真HTML/Tailwind原型（移动端/PC端）。端到端产品设计流程。仅做「产品想法→PRD→原型」全流程；不用于纯视觉重塑/美化现有 UI（Web 用 frontend-design、App 用 app-design）、不用于深度产品咨询/竞品/数据分析（用 product-manager）、不用于无障碍专项审计（用 accessibility）。
 compatibility: 需 Node.js 18+；浏览器层 harness 需本机 Chrome（缺失则明确跳过并返回 0）；图片依赖 Unsplash 稳定池或 text-generate-image MCP。
 metadata:
-  version: "2026.11.11"
-  updated: "2026-11-11"
+  version: "2026.12.17"
+  updated: "2026-12-17"
 ---
 
 # PRD to Prototype — 从想法到可交互原型
@@ -105,7 +105,7 @@ GenUI确认模板（必须原样）：
 - 跨页不变量：品牌标识、导航、页脚、主 CTA 同位同尺寸同顺序；导航当前态同位置同视觉。
 - 衔接：外壳内切页走直切或交叉淡化；不引入路由库；不减失返回路径。
 - 兼容：产物按哲学层 §兼容基线 的宽度矩阵抽样，未测项在交付说明写 N/A 与理由。
-- **边界（分期口径）**：**一期已落地**（2026-11-10）：平板设备预设 + `SIZE_CLASSES`（报告面）+ `--frame-set` 多帧预览 + `--posture` 姿态预览——均为纯加法：缺省 **HTML 逐字节不变**、文件集不变、golden 不重冻（`generation-report.json` 为纯加法新增 `sizeClass`/`posture`/`frames` 键，非 HTML；看报告字节的比对须按「加法」而非「不变」判）。**二期已落地**（2026-11-10）：移动端页面级重排（`tbl`=600 / `tbl-lg`=840 / `tbl-xl`=1200，由 `SIZE_CLASSES.maxWidth+1` 派生，**只注入 mobile**）+ `html[data-size-class]` 镜像属性（只诊断/断言，不参与布局）+ `list-detail` 复合页（mobile-only 双 pane）。二期改了 `mobile-template/*.eta` 与移动端 head，故 **mobile golden 已重冻**（`--write --allow-structural --allow-class-refactor --only ecommerce,account`；新页集走 `--write --init --only listdetail`）；**desktop golden 零字节变更**（`screens` 不注入 + head 第 4 参空串，由 selfcheck 场景 43 原文锁守护）。多帧预览**不演示状态连续性**，也不模拟真实多窗口 / 姿态事件。
+- **边界（分期口径）**：**一期已落地**（2026-11-10）：平板设备预设 + `SIZE_CLASSES`（报告面）+ `--frame-set` 多帧预览 + `--posture` 姿态预览——均为纯加法：缺省 **HTML 逐字节不变**、文件集不变、golden 不重冻（`generation-report.json` 为纯加法新增 `sizeClass`/`posture`/`frames` 键，非 HTML；看报告字节的比对须按「加法」而非「不变」判）。**二期已落地**（2026-11-10）：移动端页面级重排（`tbl` / `tbl-lg` / `tbl-xl` 三档，由 `constants.js` 的 `SIZE_CLASSES.maxWidth+1` 派生，**只注入 mobile**）+ `html[data-size-class]` 镜像属性（只诊断/断言，不参与布局）+ `list-detail` 复合页（mobile-only 双 pane）。二期改了 `mobile-template/*.eta` 与移动端 head，故 **mobile golden 已重冻**（`--write --allow-structural --allow-class-refactor --only ecommerce,account`；新页集走 `--write --init --only listdetail`）；**desktop golden 零字节变更**（`screens` 不注入 + head 第 4 参空串，由 selfcheck 场景 43 原文锁守护）。多帧预览**不演示状态连续性**，也不模拟真实多窗口 / 姿态事件。
 
 ## 原型生成规范条款（消费哲学层「交付闸门」）
 

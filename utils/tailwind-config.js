@@ -517,7 +517,9 @@ export function generateInlineScript(config) {
  *
  * 阈值从 SIZE_CLASSES 派生（唯一事实源，避免 JS 里再抄一遍数字）；
  * `Infinity` 序列化为 `null`（JSON 不支持），脚本内按「无上界」处理；
- * `compact.maxHeight` 必须保留，否则 479 高的横屏会被误判。
+ * `compact.maxHeight` 必须保留，否则 479 高的横屏会被误判；
+ * 判定口径 `h < compact.maxHeight + 1` 与 `constants.js` 的 `resolveSizeClass` 同语义
+ * （等价整数口径 `h <= 479`，非整数按 `< 480`）。
  */
 export function generateSizeClassScript() {
   const table = Object.fromEntries(Object.entries(SIZE_CLASSES).map(([k, v]) => [k, {
@@ -526,7 +528,7 @@ export function generateSizeClassScript() {
   }]));
   const body = `(function(){var T=${JSON.stringify(table)};`
     + `function f(w,h){if(!isFinite(w)||!isFinite(h))return 'compact';`
-    + `if(T.compact.maxHeight!==null&&h<=T.compact.maxHeight)return 'compact';`
+    + `if(T.compact.maxHeight!==null&&h<T.compact.maxHeight+1)return 'compact';`
     + `for(var k in T){if(T[k].maxWidth!==null&&w<=T[k].maxWidth)return k;}`
     + `return 'large';}`
     + `function set(){document.documentElement.setAttribute('data-size-class',f(window.innerWidth,window.innerHeight));}`

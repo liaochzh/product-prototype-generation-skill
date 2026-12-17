@@ -34,7 +34,7 @@
 | `ipad-pro-13` | 1032×1376 | 【官方】13″ 2064×2752 @2x 264ppi | `pane` / 2 | expanded |
 | `android-tablet` | 800×1280 | 【媒体】10″ 级 2560×1600 @2x ≈ sw800dp | `pane` / 2 | medium |
 
-> **形态容器声明**：平板帧演示的是「同一 App 在大屏上的可用空间与外壳几何」。**页面级重排二期已落地**（`tbl`=600 / `tbl-lg`=840 / `tbl-xl`=1200，只注入 mobile；详见 `adaptive-layout.md` §6）。平板二进制的派生量（`bezel` / `cornerRadius` / `tabBarHeight`）为【估计·同档复用】。
+> **形态容器声明**：平板帧演示的是「同一 App 在大屏上的可用空间与外壳几何」。**页面级重排二期已落地**（`tbl` / `tbl-lg` / `tbl-xl` 三档，阈值由 `constants.js` 的 `SIZE_CLASSES` 派生，只注入 mobile；详见 `adaptive-layout.md` §6）。平板二进制的派生量（`bezel` / `cornerRadius` / `tabBarHeight`）为【估计·同档复用】。
 
 ### Duo 数据来源与复核（2026-11-10）
 

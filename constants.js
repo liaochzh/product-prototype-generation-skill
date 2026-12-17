@@ -446,10 +446,10 @@ export const SIZE_CLASSES = {
  * 否则每帧被切掉 48px（bezel 与状态栏被裁）。生成与校验必须共用本常量。 */
 export const SHELL_STAGE_PAD = 48;
 
-/** 由逻辑宽高判定尺寸类（两维，不看方向；h 矮于 compact.maxHeight 一律 compact） */
+/** 由逻辑宽高判定尺寸类（两维，不看方向；h < 480（compact.maxHeight + 1）一律 compact，与哲学层「高度 compact < 480dp」等价） */
 export function resolveSizeClass(w, h) {
   if (!Number.isFinite(w) || !Number.isFinite(h)) return 'compact';
-  if (Number.isFinite(SIZE_CLASSES.compact.maxHeight) && h <= SIZE_CLASSES.compact.maxHeight) return 'compact';
+  if (Number.isFinite(SIZE_CLASSES.compact.maxHeight) && h < SIZE_CLASSES.compact.maxHeight + 1) return 'compact';
   for (const [key, def] of Object.entries(SIZE_CLASSES)) {
     if (w <= def.maxWidth) return key;
   }
@@ -622,16 +622,17 @@ export const DEVICES = {
   },
 
   // ── 三星折叠 ──
+  // 2026 同形态新机（Galaxy Z Fold8 / Z Flip8）未入库，沿用「不追新、折叠档随新形态补齐」政策
   'zfold7-cover': {
     label: 'Z Fold 7 外屏', category: 'fold-cover',
-    logicalWidth: 384, logicalHeight: 832,          //【推导】2520×1080；官方 6.5" 21:9
+    logicalWidth: 360, logicalHeight: 840,          //【推导】官方 2520×1080（竖屏 6.5" 21:9），默认 scale 3 ⇒ 1080÷3=360 × 2520÷3=840
     bezel: 10, cornerRadius: 40,
     cutout: { type: 'punchHole', size: 12 },
     statusBarHeight: 32, navBarHeight: 24, crease: null,
   },
   'zfold7-inner': {
     label: 'Z Fold 7 内屏', category: 'fold-inner',
-    logicalWidth: 884, logicalHeight: 846,          //【媒体】8.2" 近 1:1
+    logicalWidth: 875, logicalHeight: 971,          //【估计】8.0" 1.11:1；官方 1968×2184、≈368ppi 实测（2026-12-17 核读：Wikipedia「Samsung Galaxy Z Fold 7」引官方发布）；密度未公布，取最近标准桶 360dpi(2.25x) ⇒ 875×971（比例与 expanded 档均正确；仅影响 frame 预览，不改断点）
     bezel: 10, cornerRadius: 32,
     cutout: { type: 'underDisplay', size: 0 },      // 官方：屏下摄像头，无开孔
     statusBarHeight: 32,

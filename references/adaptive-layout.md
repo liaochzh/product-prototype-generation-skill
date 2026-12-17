@@ -1,6 +1,6 @@
 # 自适应布局（尺寸类 → 范式 → 原型呈现）
 
-> 一层深引用：只服务 `product-prototype-generation`。规范口径（断点数值、平台差异、判据）以 `design-spec/references/ui-design-philosophy.md` §自适应布局 / §形态与共存 为唯一权威源，本文件**不复制断点数值**，只写「原型层怎么落」与经验档。
+> 一层深引用：只服务 `product-prototype-generation`。规范口径（平台差异、判据）以 `design-spec/references/ui-design-philosophy.md` §自适应布局 / §形态与共存 为唯一权威源；原型层断点数值的唯一事实源是 `constants.js`（`SIZE_CLASSES`），本文件**不复制断点数值**，只写「原型层怎么落」与经验档。
 
 ## 1. 两套口径，别混用
 
@@ -54,16 +54,16 @@
 
 ## 6. 页面级重排（二期）
 
-**机制**：Tailwind `screens` 由 `SIZE_CLASSES.maxWidth + 1` 派生三档（`tbl`=600 / `tbl-lg`=840 / `tbl-xl`=1200），**只注入 mobile**（`tailwind-config.js` 的 `mobileScreens()`）；桌面端沿用 `sm/md/lg/xl/2xl`。页面模板只写 `tbl:*` variants，不写 `@media`、不加 JS 布局。
+**机制**：Tailwind `screens` 由 `SIZE_CLASSES.maxWidth + 1` 派生三档（`tbl` / `tbl-lg` / `tbl-xl`，阈值见 `constants.js` 的 `SIZE_CLASSES`），**只注入 mobile**（`tailwind-config.js` 的 `mobileScreens()`）；桌面端沿用 `sm/md/lg/xl/2xl`。页面模板只写 `tbl:*` variants，不写 `@media`、不加 JS 布局。
 
 **为什么能生效**：页面产物被外壳放进 `<iframe>`，iframe 视口宽 = 该帧逻辑宽 ⇒ 页面里的 `@media` 量的是**帧宽**（不是浏览器窗口）。这是页面层与外壳层的分工差：外壳只能用 `data-aspect`/`data-panes` 预换算。
 
 **`data-size-class`**：移动端 head 注入一段 IIFE，按 `innerWidth/innerHeight` 与同一张表写 `html[data-size-class]`，并在 `resize` 时重算。它**只作诊断与断言**（调试、`verify-layout` 取数、取证），**不参与布局**——删掉不影响视觉。
 
-| 页面 | 平板范式（≥600） |
+| 页面 | 平板范式（medium 及以上） |
 |---|---|
 | home | 快捷区 4 → 8 列；推荐横滑 → 4 列网格；hero 加高 |
-| list | 卡片 1 → 2/3/4 列（600/840/1200），卡片转纵排、图满宽 |
+| list | 卡片 1 → 2/3/4 列（按三档，阈值见 `constants.js` 的 `SIZE_CLASSES`），卡片转纵排、图满宽 |
 | list-detail | 左列表 + 右详情同屏；单栏时右 pane 隐藏 |
 | detail | 主区 2 列（图集 / 信息），相关推荐 4 列，底部操作栏由 `fixed` 转文档流 |
 | orders | 卡片 1 → 2 列，行内纵向居中 |
