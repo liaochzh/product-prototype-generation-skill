@@ -1,7 +1,7 @@
 ---
 name: product-prototype-generation
-description: 从产品需求到可交互原型的完整工作流。当用户表达产品想法（如'我想做一个...'、'帮我设计...'）时触发。支持：1) 零提问直出PRD 2) 平台选择确认 3) 生成Awwwards级别的高保真HTML/Tailwind原型（移动端/PC端）。端到端产品设计流程。仅做「产品想法→PRD→原型」全流程；不用于纯视觉重塑/美化现有 UI（Web 用 frontend-design、App 用 app-design）、不用于深度产品咨询/竞品/数据分析（用 product-manager）、不用于无障碍专项审计（用 accessibility）。
-compatibility: 需 Node.js 18+；浏览器层 harness 需本机 Chrome（缺失则明确跳过并返回 0）；图片依赖 Unsplash 稳定池或 text-generate-image MCP。
+description: 产品想法→PRD→可交互原型全流程（'我想做一个...'类想法时触发）：零提问直出 PRD、平台选择确认、生成高保真 HTML/Tailwind 原型（移动端/PC端）。仅做全流程；不用于纯视觉重塑/美化现有 UI（Web 用 frontend-design、App 用 app-design）、不用于深度产品咨询/竞品/数据分析（用 product-manager）、不用于无障碍专项审计（用 accessibility）。
+compatibility: 需 Node.js 18+；浏览器层 harness 需本机 Chrome（缺失则明确跳过并返回 0）；图片依赖 Unsplash 稳定池或 text-generate-image MCP（全局未启用，需项目级启用；product-prototype 档已预置 allow）。
 metadata:
   version: "2026.12.17"
   updated: "2026-12-17"
